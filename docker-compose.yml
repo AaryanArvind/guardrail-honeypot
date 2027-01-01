@@ -1,0 +1,21 @@
+﻿services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  guardrail-honeypot:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - TRAP_TTL_SECONDS=86400
+      - WEBHOOK_URL=
+    depends_on:
+      - redis
+
+volumes:
+  redis_data:
