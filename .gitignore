@@ -1,0 +1,6 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.log
+trap_stats.json
+.env
