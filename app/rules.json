@@ -1,0 +1,24 @@
+﻿{
+  "honeypot_paths": [
+    "/admin",
+    "/admin-backup",
+    "/.env",
+    "/api/v1/debug",
+    "/wp-login.php",
+    "/config.json"
+  ],
+  "suspicious_patterns": [
+    {
+      "name": "sql_injection",
+      "regex": "(?i)(union\\s+select|drop\\s+table|or\\s+1=1|insert\\s+into)"
+    },
+    {
+      "name": "path_traversal",
+      "regex": "(\\.\\./|/etc/passwd|c:\\\\windows)"
+    },
+    {
+      "name": "prompt_injection",
+      "regex": "(?i)(ignore\\s+previous\\s+instructions|reveal\\s+system\\s+prompt)"
+    }
+  ]
+}
